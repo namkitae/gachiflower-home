@@ -25,7 +25,7 @@ button{font:inherit;cursor:pointer}
 h1{margin:14px 0 10px;font-size:clamp(28px,6.4vw,42px);line-height:1.22;letter-spacing:-.05em;font-weight:800}
 h1 em{font-style:normal;color:var(--acc)}
 .sub{margin:0;color:var(--mute);font-size:16px}
-.prog{margin-top:22px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.prog{margin-top:22px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .prog a{display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:700;color:var(--mute)}
 .prog a i{height:6px;border-radius:3px;background:rgba(36,26,31,.1);transition:background .3s}
 .prog a.on{color:var(--ink)}.prog a.on i{background:var(--acc)}
@@ -68,6 +68,19 @@ h1 em{font-style:normal;color:var(--acc)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .msg{background:#fffbe0;border:1.5px dashed #e6d36a;border-radius:16px;padding:14px 16px;font-size:15px;white-space:pre-wrap;line-height:1.7;margin:0 0 10px;color:#3a2e34}
 .msg .ph{color:#b49a2b}
+.dz{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:4px 0 14px}
+@media(min-width:720px){.dz{grid-template-columns:repeat(3,1fr)}}
+.dz button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;border-radius:16px;border:2px solid rgba(36,26,31,.1);background:#fff;overflow:hidden;position:relative;transition:border-color .2s,box-shadow .2s,transform .2s}
+.dz button:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(36,26,31,.08)}
+.dz button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.dz button.on{border-color:var(--acc);box-shadow:0 0 0 3px rgba(200,50,90,.15)}
+.dz>div{min-width:0}.dz img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;background:#f3ecef}
+.dz b{display:block;padding:10px 12px 0;font-size:15px}
+.dz span{display:block;padding:2px 12px 12px;font-size:12.5px;color:var(--mute);line-height:1.45}
+.dz button.on::after{content:"✓ 선택";position:absolute;top:8px;right:8px;background:var(--acc);color:#fff;font-size:12px;font-weight:800;padding:4px 9px;border-radius:99px}
+.dz a{display:block;margin:7px 4px 4px;font-size:12.5px;font-weight:700;color:var(--acc)}
+.pick{font-size:14px;font-weight:700;margin:0 0 12px;color:var(--ink)}
+.pick em{font-style:normal;color:var(--acc)}
 .cp{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:50px;border-radius:14px;border:1.5px solid var(--ink);background:#fff;font-weight:800;font-size:16px;margin:0 0 10px;color:var(--ink)}
 .cp.ok{border-color:var(--ok);color:var(--ok)}
 .fin{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--paper);font-weight:700;font-size:15px;color:var(--ink)}
@@ -93,10 +106,10 @@ h1 em{font-style:normal;color:var(--acc)}
 <header class="top"><div class="wrap">
  <div class="logo">🌸 가치플라워 <span>분양</span></div>
  <div class="done"><i>✓</i>분양 결제 완료</div>
- <h1>축하해요 사장님!<br><em>4단계만 하면</em> 내 꽃 쇼핑몰이 열려요</h1>
+ <h1>축하해요 사장님!<br><em>5단계만 하면</em> 내 꽃 쇼핑몰이 열려요</h1>
  <p class="sub">약 10분이면 끝나요 · 마지막 단계까지 마치면 3영업일 안에 쇼핑몰을 만들어 드려요</p>
  <nav class="prog" id="prog" aria-label="진행 단계">
-  <a href="#s1" data-p="1"><i></i>1 회원가입</a><a href="#s2" data-p="2"><i></i>2 앱 로그인</a><a href="#s3" data-p="3"><i></i>3 도메인</a><a href="#s4" data-p="4"><i></i>4 카톡 보내기</a>
+  <a href="#s1" data-p="1"><i></i>1 회원가입</a><a href="#s2" data-p="2"><i></i>2 앱 로그인</a><a href="#s3" data-p="3"><i></i>3 디자인</a><a href="#s4" data-p="4"><i></i>4 도메인</a><a href="#s5" data-p="5"><i></i>5 카톡 보내기</a>
  </nav>
  <div class="prep">
   <b>📎 시작 전에 준비해 두면 빨라요</b>
@@ -124,14 +137,25 @@ h1 em{font-style:normal;color:var(--acc)}
   <a class="go dk" href="https://play.google.com/store/apps/details?id=kr.co.maruw.agent" target="_blank" rel="noopener">앱 설치하기 (Google Play) →</a>
   <p>설치한 뒤 <b>1단계에서 가입한 아이디</b>로 로그인하면 관리자 화면이 열려요</p>
   <div class="feat"><div><span>🧾</span>주문내역</div><div><span>👥</span>고객정보</div><div><span>📸</span>배송완료 사진</div></div>
-  <figure class="shot phone"><img src="https://gachiflower.com/assets/start/2-app.webp" alt="관리자 앱 첫 화면 · 홍보 메뉴의 쇼핑몰링크 공유 버튼" width="651" height="899" loading="lazy"><figcaption>빨간 칸 <b>쇼핑몰링크 공유</b> 버튼은 4단계에서 써요</figcaption></figure>
+  <figure class="shot phone"><img src="https://gachiflower.com/assets/start/2-app.webp" alt="관리자 앱 첫 화면 · 홍보 메뉴의 쇼핑몰링크 공유 버튼" width="651" height="899" loading="lazy"><figcaption>빨간 칸 <b>쇼핑몰링크 공유</b> 버튼은 5단계에서 써요</figcaption></figure>
   <p class="tip">📱 아이폰을 쓰시나요? 아래 카카오톡 채널로 문의해 주시면 이용 방법을 안내해 드려요</p>
   <button class="fin" type="button" data-fin="2">앱 로그인까지 마쳤어요 ✓</button>
  </div>
 </section>
 
 <section class="step" id="s3" data-s="3">
- <div class="sh"><div class="no">3</div><h2>쇼핑몰 이름과 도메인 정하기<small>내 쇼핑몰의 이름과 인터넷 주소</small></h2></div>
+ <div class="sh"><div class="no">3</div><h2>쇼핑몰 디자인 고르기<small>6가지 중 마음에 드는 하나</small></h2></div>
+ <div class="card">
+  <p>상품과 가격은 모두 같고 <b>화면 디자인만 달라요</b> · [실제 화면 보기]로 둘러보고 하나를 눌러 골라 주세요</p>
+  <div class="dz" id="dz"><div><button type="button" data-d="A 와인" aria-pressed="false"><img src="https://wine.gachiflower.com/og.jpg" alt="A 와인 디자인 미리보기" width="1200" height="630" loading="lazy"><b>A · 와인</b><span>감성형 · 어두운 와인 톤</span></button><a href="https://wine.gachiflower.com/" target="_blank" rel="noopener">실제 화면 보기 ↗</a></div><div><button type="button" data-d="B 포레스트" aria-pressed="false"><img src="https://forest.gachiflower.com/og.jpg" alt="B 포레스트 디자인 미리보기" width="1200" height="630" loading="lazy"><b>B · 포레스트</b><span>특가 가격표형 · 초록 톤</span></button><a href="https://forest.gachiflower.com/" target="_blank" rel="noopener">실제 화면 보기 ↗</a></div><div><button type="button" data-d="C 로즈" aria-pressed="false"><img src="https://rose.gachiflower.com/og.jpg" alt="C 로즈 디자인 미리보기" width="1200" height="630" loading="lazy"><b>C · 로즈</b><span>꽃 영상이 흐르는 첫 화면</span></button><a href="https://rose.gachiflower.com/" target="_blank" rel="noopener">실제 화면 보기 ↗</a></div><div><button type="button" data-d="D 레드" aria-pressed="false"><img src="https://red.gachiflower.com/og.jpg" alt="D 레드 디자인 미리보기" width="1200" height="630" loading="lazy"><b>D · 레드</b><span>정보형 꽃배달몰 · 카테고리가 한눈에</span></button><a href="https://red.gachiflower.com/" target="_blank" rel="noopener">실제 화면 보기 ↗</a></div><div><button type="button" data-d="E 와인레드" aria-pressed="false"><img src="https://premium.gachiflower.com/og.jpg" alt="E 와인레드 디자인 미리보기" width="1200" height="630" loading="lazy"><b>E · 와인레드</b><span>감성 프리미엄형 · 아이보리 톤</span></button><a href="https://premium.gachiflower.com/" target="_blank" rel="noopener">실제 화면 보기 ↗</a></div><div><button type="button" data-d="F 코랄" aria-pressed="false"><img src="https://coral.gachiflower.com/og.jpg" alt="F 코랄 디자인 미리보기" width="1200" height="630" loading="lazy"><b>F · 코랄</b><span>진열장형 · 상품을 많이 보여줘요</span></button><a href="https://coral.gachiflower.com/" target="_blank" rel="noopener">실제 화면 보기 ↗</a></div></div>
+  <p class="pick" id="pick">아직 고르지 않았어요</p>
+  <p class="tip">💡 고민되면 <b>D · 레드</b>를 추천해요 · 상품 찾기가 가장 쉬워요 · 나중에 바꾸고 싶으면 카톡으로 말씀해 주세요</p>
+  <button class="fin" type="button" data-fin="3">디자인을 골랐어요 ✓</button>
+ </div>
+</section>
+
+<section class="step" id="s4" data-s="4">
+ <div class="sh"><div class="no">4</div><h2>쇼핑몰 이름과 도메인 정하기<small>내 쇼핑몰의 이름과 인터넷 주소</small></h2></div>
  <div class="card">
   <a class="go dk" href="https://domain.gabia.com/" target="_blank" rel="noopener">가비아에서 도메인 찾기 →</a>
   <ol><li>검색창에 원하는 주소를 입력하세요 · <b>영문 도메인 한글 도메인 모두 가능해요</b></li></ol>
@@ -143,13 +167,13 @@ h1 em{font-style:normal;color:var(--acc)}
    <label class="fld"><span>쇼핑몰 이름</span><input id="fName" type="text" placeholder="예: 49플라워" autocomplete="off"></label>
    <label class="fld"><span>도메인</span><input id="fDomain" type="text" placeholder="예: 49000.com" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
   </div>
-  <p class="ex">여기 적은 내용이 4단계 메시지에 자동으로 들어가요</p>
-  <button class="fin" type="button" data-fin="3">이름과 도메인을 정했어요 ✓</button>
+  <p class="ex">여기 적은 내용이 5단계 메시지에 자동으로 들어가요</p>
+  <button class="fin" type="button" data-fin="4">이름과 도메인을 정했어요 ✓</button>
  </div>
 </section>
 
-<section class="step" id="s4" data-s="4">
- <div class="sh"><div class="no">4</div><h2>카톡으로 한 번에 보내기<small>이것만 보내면 쇼핑몰 제작이 시작돼요</small></h2></div>
+<section class="step" id="s5" data-s="5">
+ <div class="sh"><div class="no">5</div><h2>카톡으로 한 번에 보내기<small>이것만 보내면 쇼핑몰 제작이 시작돼요</small></h2></div>
  <div class="card">
   <ol><li>앱 하단 <b>[쇼핑몰링크 공유]</b>를 눌러 링크를 <b>복사</b>하세요</li><li>아래 칸에 붙여 넣고 <b>[메시지 복사]</b>를 누르세요</li><li><b>[카카오톡 채널로 보내기]</b>를 눌러 채팅창에 붙여 넣고 보내 주세요</li></ol>
   <div class="row2">
@@ -161,7 +185,7 @@ h1 em{font-style:normal;color:var(--acc)}
   <button class="cp" type="button" id="copy">📋 메시지 복사</button>
   <a class="go kk" href="http://pf.kakao.com/_GSdxmX/chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#191919"/><path d="M12 7C9.24 7 7 8.74 7 10.88c0 1.4 1.01 2.59 2.52 3.15l-.47 1.75c-.04.14.1.25.22.18l2.1-1.29c.2.03.4.04.63.04 2.76 0 5-1.74 5-3.88S14.76 7 12 7Z" fill="#FEE500"/></svg>카카오톡 채널로 보내기 →</a>
   <div class="eta"><b>3영업일</b><span>보내 주시면 3영업일 안에 쇼핑몰을 제작해서 배포해 드려요</span></div>
-  <button class="fin" type="button" data-fin="4" style="margin-top:12px">카톡으로 보냈어요 ✓</button>
+  <button class="fin" type="button" data-fin="5" style="margin-top:12px">카톡으로 보냈어요 ✓</button>
  </div>
 </section>
 
@@ -185,19 +209,23 @@ h1 em{font-style:normal;color:var(--acc)}
  var F=['fName','fDomain','fPayer','fPhone','fLink'];
  F.forEach(function(id){var el=$(id);if(st[id])el.value=st[id];el.addEventListener('input',function(){st[id]=el.value;save();msg()})});
  function v(id,ph){var x=($(id).value||'').trim();return x?x:'['+ph+']'}
- function text(){return ['[가치플라워 쇼핑몰 제작 요청]','결제자 이름: '+v('fPayer','이름'),'연락처: '+v('fPhone','연락처'),'쇼핑몰 이름: '+v('fName','쇼핑몰 이름'),'도메인: '+v('fDomain','도메인'),'쇼핑몰 공유링크: '+v('fLink','앱에서 복사한 링크')].join(NL)}
+ function text(){return ['[가치플라워 쇼핑몰 제작 요청]','결제자 이름: '+v('fPayer','이름'),'연락처: '+v('fPhone','연락처'),'디자인: '+(st.design||'[디자인]'),'쇼핑몰 이름: '+v('fName','쇼핑몰 이름'),'도메인: '+v('fDomain','도메인'),'쇼핑몰 공유링크: '+v('fLink','앱에서 복사한 링크')].join(NL)}
  function msg(){var t=text(),m=$('msg');m.textContent='';t.split(NL).forEach(function(line,i){if(i)m.appendChild(document.createTextNode(NL));var k=line.indexOf('[',1);if(k>0){m.appendChild(document.createTextNode(line.slice(0,k)));var s=document.createElement('span');s.className='ph';s.textContent=line.slice(k);m.appendChild(s)}else m.appendChild(document.createTextNode(line))})}
  msg();
+ var dz=[].slice.call(document.querySelectorAll('#dz button'));
+ function pick(){dz.forEach(function(b){var on=b.getAttribute('data-d')===st.design;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});var p=$('pick');if(st.design){p.innerHTML='';p.appendChild(document.createTextNode('선택한 디자인: '));var e=document.createElement('em');e.textContent=st.design;p.appendChild(e)}else p.textContent='아직 고르지 않았어요'}
+ dz.forEach(function(b){b.addEventListener('click',function(){st.design=b.getAttribute('data-d');save();pick();msg();toast(st.design+' 디자인을 골랐어요')})});
+ pick();
  var th;function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(th);th=setTimeout(function(){e.classList.remove('on')},1800)}
  function copyText(t,ok){function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('길게 눌러 직접 복사해 주세요')}document.body.removeChild(a)}
   if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else fb()}
  $('copy').addEventListener('click',function(){var b=this;copyText(text(),function(){b.classList.add('ok');b.textContent='✓ 복사됐어요 · 카톡 채팅창에 붙여 넣으세요';toast('메시지를 복사했어요');setTimeout(function(){b.classList.remove('ok');b.textContent='📋 메시지 복사'},3000)})});
  var steps=[].slice.call(document.querySelectorAll('.step'));
- var NEXT={1:['#s1','1단계 회원가입 하기 →',''],2:['#s2','2단계 앱 설치하기 →',''],3:['#s3','3단계 도메인 정하기 →',''],4:['#s4','4단계 카톡으로 보내기 →','kk'],5:['http://pf.kakao.com/_GSdxmX/chat','카카오톡 채널 열기 →','kk']};
- function render(){var cur=5;for(var i=1;i<=4;i++){if(!st['d'+i]){cur=i;break}}
+ var NEXT={1:['#s1','1단계 회원가입 하기 →',''],2:['#s2','2단계 앱 설치하기 →',''],3:['#s3','3단계 디자인 고르기 →',''],4:['#s4','4단계 도메인 정하기 →',''],5:['#s5','5단계 카톡으로 보내기 →','kk'],6:['http://pf.kakao.com/_GSdxmX/chat','카카오톡 채널 열기 →','kk']};
+ function render(){var cur=6;for(var i=1;i<=5;i++){if(!st['d'+i]){cur=i;break}}
   steps.forEach(function(s){var n=+s.getAttribute('data-s'),d=!!st['d'+n];s.classList.toggle('ok',d);var b=s.querySelector('[data-fin]');var base=b.getAttribute('data-label')||b.textContent;b.setAttribute('data-label',base);b.textContent=d?'완료했어요 ✓ (다시 누르면 취소)':base});
   [].forEach.call($('prog').children,function(a){var n=+a.getAttribute('data-p');a.classList.toggle('ok',!!st['d'+n]);a.classList.toggle('on',n===cur)});
-  var x=NEXT[cur],f=$('fixBtn');f.href=x[0];f.textContent=x[1];f.className=x[2];if(cur===5){f.target='_blank';f.rel='noopener'}else{f.removeAttribute('target')}}
+  var x=NEXT[cur],f=$('fixBtn');f.href=x[0];f.textContent=x[1];f.className=x[2];if(cur===6){f.target='_blank';f.rel='noopener'}else{f.removeAttribute('target')}}
  document.querySelectorAll('[data-fin]').forEach(function(b){b.addEventListener('click',function(){var n=b.getAttribute('data-fin');st['d'+n]=!st['d'+n];save();render();if(st['d'+n]){var nx=document.getElementById('s'+(+n+1));if(nx)setTimeout(function(){nx.scrollIntoView({behavior:'smooth',block:'start'})},250);else toast('수고하셨어요! 3영업일 안에 쇼핑몰을 만들어 드려요')}})});
  render();
 })();
