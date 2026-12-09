@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /assets/start/page.html
 
 # AI 검색·답변 서비스 수집 허용
 User-agent: GPTBot
