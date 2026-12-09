@@ -552,13 +552,11 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{fon
 </div></section>
 </main>
 <footer class="foot"><div class="in"><span>© 가치플라워 · 꽃 쇼핑몰 분양</span><span><a href="/창업가이드/">꽃배달 창업 가이드</a> · <a href="/창업가이드/무자본-꽃집-창업/">무자본 꽃집 창업</a> · <a href="/창업가이드/꽃배달-부업-수익/">꽃배달 부업 수익</a> · <a href="/창업가이드/꽃-쇼핑몰-임대-분양-비교/">쇼핑몰 비용 비교</a> · 쇼핑몰 <a href="https://red.gachiflower.com/">red.gachiflower.com</a></span></div></footer>
-<div class="mcta" id="mcta"><a data-apply href="#apply">카카오로 22만원 분양 상담 신청 →</a></div>
 
 <script>
 document.documentElement.classList.add('js');
 (function(){
 var APPLY='https://leadgeny.kr/lpo.php?seq=4d7a6b7a4e544d30';
-document.querySelectorAll('[data-apply]').forEach(function(a){a.href=APPLY;a.target='_blank';a.rel='noopener'});
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var $=function(id){return document.getElementById(id)};
 var stage=$('top'),pin=$('pin'),phone=$('phone'),hcopy=$('hcopy'),kpi=$('kpi'),bg2=$('bg2');
@@ -700,9 +698,234 @@ function ref(n){n=Math.max(1,Math.min(100,n|0));$('rr').value=n;$('rn').textCont
 $('rr').addEventListener('input',function(){ref(+this.value)});
 $('pick').addEventListener('click',function(e){var b=e.target.closest('button');if(b)ref(+b.dataset.v)});
 /* mobile fixed cta after stage */
-function mcta(){$('mcta').classList.toggle('on',scrollY>stage.offsetTop+stage.offsetHeight-innerHeight*0.5&&scrollY<document.getElementById('apply').offsetTop-innerHeight*0.6)}
+function mcta(){var w=document.getElementById('kakaoFixedWrapper');if(w)w.classList.toggle('hidden',scrollY<stage.offsetTop+stage.offsetHeight-innerHeight*0.5);}
 addEventListener('scroll',mcta,{passive:true});mcta();
 })();
 </script>
+<!-- GF-KAKAO -->
+<script id="kakao-sdk-v1" src="https://developers.kakao.com/sdk/js/kakao.min.js"></script>
+<!-- ═══════════════════════════════════════════════════════════
+  가치부업 신청 모듈 (카카오싱크)
+  버튼 → 카카오 인증 → 신청 데이터 전송 → 같은 창에서 파이업 전자책 제안 페이지로 이동
+  랜딩페이지 </body> 바로 위에 통째로 붙여넣으세요.
+  · 본문 아무 곳에나 인라인 버튼을 더 두려면 [BUTTON] 블록을 복사
+  · 하단 고정 버튼이 필요 없으면 [FIXED] 블록 삭제
+  · 카카오 개발자센터 > 플랫폼 > Web 에 랜딩 도메인 등록 필수
+═══════════════════════════════════════════════════════════ -->
+
+<!-- ══ 폰트: Pretendard (신청 버튼 전용 / 랜딩 본문 폰트에는 영향 없음) ══ -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<style>
+  /* ---- 신청 버튼 폰트 ---- */
+  .kakao-cta,#kakaoFixedBtn{
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif !important;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---- 카카오 버튼 ---- */
+  .kakao-cta{
+    display:inline-flex;align-items:center;justify-content:center;gap:12px;
+    background:#FEE500;color:#191919;font-weight:700;font-size:19px;
+    padding:20px 36px;border-radius:14px;border:none;cursor:pointer;
+    letter-spacing:-.02em;
+    transition:transform .2s,box-shadow .3s,background .2s;
+    box-shadow:0 10px 30px -8px rgba(254,229,0,.45);
+  }
+  .kakao-cta:hover:not(:disabled){transform:translateY(-2px);background:#FFE812;box-shadow:0 16px 40px -8px rgba(254,229,0,.6)}
+  .kakao-cta .kicon{width:22px;height:22px;flex-shrink:0}
+  .kakao-cta.lg{font-size:20px;padding:22px 38px}
+  .kakao-cta.full{width:100%;max-width:420px}
+  .kakao-cta-wrap{display:flex;justify-content:center;width:100%}
+  @keyframes textBlink{0%,100%{opacity:1}50%{opacity:.3}}
+  .kakao-normal-btn:not(:disabled) .kakao-btn-text{animation:textBlink 1.5s ease-in-out infinite}
+  .kakao-normal-btn:hover .kakao-btn-text{animation:none !important}
+  #kakaoFixedBtn:not(:disabled) #kakaoFixedBtnText{animation:textBlink 1.5s ease-in-out infinite}
+  #kakaoFixedBtn:hover #kakaoFixedBtnText{animation:none !important}
+
+  /* ---- 하단 고정 버튼 ---- */
+  #kakaoFixedWrapper{
+    position:fixed;bottom:0;left:0;right:0;width:100%;padding:20px;
+    /* 밝은 배경 랜딩용 (기본) */
+    background:linear-gradient(to top,rgba(255,255,255,.97) 0%,rgba(255,255,255,.88) 70%,rgba(255,255,255,0) 100%);
+    /* 어두운 배경 랜딩이면 위 줄 대신 아래 줄 사용
+    background:linear-gradient(to top,rgba(10,10,10,.96) 0%,rgba(10,10,10,.88) 70%,rgba(10,10,10,0) 100%); */
+    z-index:50;pointer-events:none;
+    transform:translateY(0);opacity:1;
+    transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s ease;
+  }
+  #kakaoFixedWrapper.hidden{transform:translateY(130%);opacity:0;pointer-events:none}
+  #kakaoFixedBtn{
+    width:100%;max-width:520px;height:64px;background:#FEE500;border:none;border-radius:16px;
+    font-size:19px;font-weight:700;color:#191919;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    transition:all .3s ease;margin:0 auto;
+    box-shadow:0 8px 30px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.05);
+    pointer-events:all;letter-spacing:-.02em;
+  }
+  #kakaoFixedBtn:hover:not(:disabled){background:#FFE812;transform:translateY(-3px);box-shadow:0 14px 36px rgba(254,229,0,.5)}
+  #kakaoFixedBtn:disabled,.kakao-normal-btn:disabled{background:#3a3a3a !important;color:#7a7a7a !important;cursor:not-allowed !important;box-shadow:none !important}
+  @media(max-width:768px){
+    #kakaoFixedWrapper{padding:14px}
+    #kakaoFixedBtn{height:60px;font-size:18px}
+  }
+
+</style>
+
+
+<!-- ══ [FIXED] 하단 고정 신청 버튼 ══ -->
+<div id="kakaoFixedWrapper">
+  <button type="button" id="kakaoFixedBtn" disabled="">
+    <svg viewBox="0 0 24 24" fill="none" style="width:26px;height:26px"><circle cx="12" cy="12" r="10" fill="#191919"></circle><path d="M12 7C9.23858 7 7 8.73519 7 10.8846C7 12.2869 8.01088 13.4737 9.52022 14.0343L9.05493 15.7844C9.01673 15.9215 9.15429 16.0373 9.27918 15.9666L11.3804 14.6797C11.5774 14.7066 11.7823 14.7216 12 14.7216C14.7614 14.7216 17 12.986 17 10.8366C17 8.68718 14.7614 7 12 7Z" fill="#FEE500"></path></svg>
+    <span id="kakaoFixedBtnText">카톡으로 신청하기</span>
+  </button>
+</div>
+
+
+<!-- ══ 카카오싱크 신청 처리 (리드젠 + 구글시트) ══ -->
+<script>
+(function() {
+    // ===== 신청 설정 =====
+    const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbw-ljqZ2dQpaiAMwbOqQcbpt5Fg8Nm9l9KFFnHc_AuwsO0V3efuGiNh4TQG9QZ-vA9a/exec';
+    const USE_GOOGLE_SHEET = true;
+    const UTM_SOURCE = '가치창업';                        // ★ 랜딩/광고별로 변경
+    const COMPLETE_PAGE_URL = 'https://leadgeny.kr/i/FIT';   // 파이업 전자책 제안 페이지 공개 주소
+
+    // ===== 리드젠 저장소 설정 - 필요한 것만 활성화하세요! =====
+    const LEADGEN_CONFIGS = [
+        {
+            enabled: true,  // 1) 부업 카씽 메인저장소 (필수 - 변경 금지)
+            seq: '4e7a6b334e7a513d',
+            isMain: true   // 채널 추가 여부 판단용 (메인 DB 전용)
+        },
+        {
+            enabled: true,  // 2) 부업F0_유입통합
+            seq: '4e7a6b334e7a4d3d',
+            isMain: false
+        },
+        {
+            enabled: false, // 3) 육성+퍼널 — seq 입력 후 true로 변경
+            seq: '',
+            isMain: false
+        },
+        {
+            enabled: false, // 4) 퍼널 — seq 입력 후 true로 변경
+            seq: '',
+            isMain: false
+        },
+        {
+            enabled: false, // 5) 광고관리 — seq 입력 후 true로 변경
+            seq: '',
+            isMain: false
+        }
+    ];
+
+    // ===== 아래는 수정하지 마세요 =====
+    const APP_KEY = '5deac49d52b2a0a134a3f6b60eedf97a';
+    const BTN_TEXT = '카톡으로 신청하기';
+
+    const normalBtns = document.querySelectorAll('.kakao-normal-btn');
+    const fixedBtn = document.getElementById('kakaoFixedBtn');
+    const fixedBtnText = document.getElementById('kakaoFixedBtnText');
+    let isProcessing = false;
+
+    if (!window.Kakao) {
+        const sc = document.createElement('script');
+        sc.src = 'https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js';
+        sc.onload = () => { Kakao.init(APP_KEY); enableButtons(); };
+        sc.onerror = () => console.error('카카오 SDK 로드 실패');
+        document.head.appendChild(sc);
+    } else {
+        if (!Kakao.isInitialized()) Kakao.init(APP_KEY);
+        enableButtons();
+    }
+    function enableButtons(){
+        normalBtns.forEach(b => { b.disabled = false; });
+        if (fixedBtn) fixedBtn.disabled = false;
+    }
+    function disableButtons(){
+        normalBtns.forEach(b => { b.disabled = true; const t=b.querySelector('.kakao-btn-text'); if(t)t.textContent='신청중...'; });
+        if (fixedBtn) { fixedBtn.disabled = true; fixedBtnText.textContent = '신청중...'; }
+    }
+    function restoreButtons(){
+        normalBtns.forEach(b => { b.disabled = false; const t=b.querySelector('.kakao-btn-text'); if(t)t.textContent=BTN_TEXT; });
+        if (fixedBtn) { fixedBtn.disabled = false; fixedBtnText.textContent = BTN_TEXT; }
+    }
+    function saveToGoogleSheet(u, consultType){
+        if(!USE_GOOGLE_SHEET) return;
+        try{
+            const params = new URLSearchParams({
+                name: u.name||'', phone: u.phone||'', email: u.email||'',
+                kakaoId: String(u.id)||'', source: UTM_SOURCE||'', interest: consultType||'',
+                ua: navigator.userAgent||''   // 시트 I열(디바이스) 기록용
+            }).toString();
+            const url = GOOGLE_SHEET_URL + '?' + params;
+            // keepalive: 완료페이지로 바로 이동해도 전송이 끊기지 않게 함
+            try { fetch(url, { mode:'no-cors', keepalive:true }).catch(() => { new Image().src = url; }); }
+            catch(_) { new Image().src = url; }
+        }catch(e){ console.error('구글 시트 오류:',e); }
+    }
+    function sendToLeadgen(u, consultType){
+        LEADGEN_CONFIGS.filter(c => c.enabled && c.seq).forEach((cfg, i) => {
+            const fd = new FormData();
+            fd.append('seq', cfg.seq);
+            fd.append('nm', u.name);
+            fd.append('hp', u.phone);
+            fd.append('em', u.email);
+            fd.append('v_birth', String(u.id));
+            fd.append('etc', consultType||'');
+            fd.append('result_url', COMPLETE_PAGE_URL);
+            fetch('https://leadgeny.kr/check/', { method:'POST', body:fd, keepalive:true })   // 페이지 이동 중에도 전송 유지
+              .catch(e => console.error('리드젠 오류 (그룹 '+(i+1)+'):', e));
+        });
+    }
+    async function handleKakaoLogin(){
+        if (isProcessing) return;
+        isProcessing = true; disableButtons();
+        try {
+            await Kakao.Auth.login({
+                scope: 'name,phone_number,account_email',
+                success: processAfterLogin,
+                fail: (err) => { console.error('로그인 실패:',err); isProcessing=false; restoreButtons(); }
+            });
+        } catch(e){
+            if (Kakao.Auth.getAccessToken()) processAfterLogin();
+            else { isProcessing=false; restoreButtons(); }
+        }
+    }
+    async function processAfterLogin(){
+        try {
+            const r = await Kakao.API.request({ url:'/v2/user/me' });
+            const u = {
+                id: r.id,
+                name: r.kakao_account?.name || '',
+                phone: r.kakao_account?.phone_number || '',
+                email: r.kakao_account?.email || ''
+            };
+            if (u.phone.startsWith('+82 ')) u.phone = '0' + u.phone.substring(4);
+            // 상담 유형은 비워 두고 기존 저장소에 신청 정보를 전송합니다.
+            saveToGoogleSheet(u, '');
+            sendToLeadgen(u, '');
+
+            normalBtns.forEach(button => {
+                const label = button.querySelector('.kakao-btn-text');
+                if (label) label.textContent = '이동중...';
+            });
+            if (fixedBtnText) fixedBtnText.textContent = '이동중...';
+            window.location.assign(COMPLETE_PAGE_URL);
+        } catch(e){
+            console.error('처리 오류:',e);
+            isProcessing = false; restoreButtons();
+        }
+    }
+
+    normalBtns.forEach(b => b.addEventListener('click', handleKakaoLogin));
+    if (fixedBtn) fixedBtn.addEventListener('click', handleKakaoLogin);
+    // 완료페이지에서 뒤로가기로 돌아왔을 때 버튼이 '이동중...'으로 잠겨 있지 않게 복구
+    window.addEventListener('pageshow', e => { if (e.persisted) { isProcessing = false; restoreButtons(); } });
+})();
+</script>
+<script>(function(){function go(e){e.preventDefault();var b=document.getElementById("kakaoFixedBtn");if(b&&!b.disabled)b.click();}document.querySelectorAll("[data-apply]").forEach(function(a){a.addEventListener("click",go)});})();</script><script>(function(){var w=document.getElementById("kakaoFixedWrapper"),s=document.getElementById("top");function f(){if(w&&s)w.classList.toggle("hidden",scrollY<s.offsetTop+s.offsetHeight-innerHeight*0.5)}f();addEventListener("scroll",f,{passive:true})})();</script><style>#kakaoFixedWrapper{z-index:55}</style>
+<!-- /GF-KAKAO -->
 </body>
 </html>
