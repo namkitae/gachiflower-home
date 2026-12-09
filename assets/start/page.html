@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>가치플라워 쇼핑몰 개설 안내 · 4단계만 하면 끝나요</title>
+<title>가치플라워 쇼핑몰 개설 안내 · 5단계만 하면 끝나요</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#fbf8f5">
 <meta property="og:title" content="가치플라워 쇼핑몰 개설 안내">
-<meta property="og:description" content="분양 결제를 마친 사장님을 위한 4단계 안내 · 회원가입 → 앱 로그인 → 도메인 정하기 → 카톡으로 보내기">
+<meta property="og:description" content="분양 결제를 마친 사장님을 위한 5단계 안내 · 회원가입 → 앱 로그인 → 디자인 고르기 → 도메인 정하기 → 카톡으로 보내기">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 html,body{background:#fbf8f5}
@@ -216,6 +216,7 @@ h1 em{font-style:normal;color:var(--acc)}
  function pick(){dz.forEach(function(b){var on=b.getAttribute('data-d')===st.design;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});var p=$('pick');if(st.design){p.innerHTML='';p.appendChild(document.createTextNode('선택한 디자인: '));var e=document.createElement('em');e.textContent=st.design;p.appendChild(e)}else p.textContent='아직 고르지 않았어요'}
  dz.forEach(function(b){b.addEventListener('click',function(){st.design=b.getAttribute('data-d');save();pick();msg();toast(st.design+' 디자인을 골랐어요')})});
  pick();
+ document.querySelectorAll('#dz a').forEach(function(a){a.addEventListener('click',function(e){var w=window.open(a.href,'_blank','noopener');if(w!==undefined){e.preventDefault()}})});
  var th;function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(th);th=setTimeout(function(){e.classList.remove('on')},1800)}
  function copyText(t,ok){function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('길게 눌러 직접 복사해 주세요')}document.body.removeChild(a)}
   if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else fb()}
