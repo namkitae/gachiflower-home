@@ -136,6 +136,79 @@ h2 .sf{font-family:"Nanum Myeongjo",serif;color:var(--acc2)}
 .end h2 .sf{color:var(--blush)}
 .end p{margin:12px auto 0;color:rgba(255,255,255,.72);max-width:440px}
 .end .ctas{justify-content:center}
+/* ===== 결제 신청서 ===== */
+.pay{scroll-margin-top:12px}
+.pgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;margin-top:28px;align-items:start}
+.pbill{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px -26px rgba(42,23,32,.4);position:sticky;top:16px}
+.pbill-h{background:var(--plum);color:#fff;padding:18px 20px}
+.pbill-h small{display:block;font-size:12px;opacity:.7;font-weight:600;margin-bottom:3px}
+.pbill-h b{font-size:17px;letter-spacing:-.02em}
+.pbill-b{padding:6px 20px 18px}
+.pl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px dashed rgba(36,26,31,.12);font-size:14.5px}
+.pl span{color:#7b6d73}
+.pl b{font-weight:700;text-align:right}
+.pl.ok b{color:var(--ok)}
+.pl .nt{display:block;font-size:12px;font-weight:600;color:#8b7d83;margin-top:2px}
+.ptot{display:flex;justify-content:space-between;align-items:baseline;padding-top:14px}
+.ptot span{font-weight:800}
+.ptot strong{font-size:30px;font-weight:900;letter-spacing:-.04em;color:var(--acc2)}
+.ptot strong small{font-size:15px;color:var(--ink);margin-left:2px}
+.pform{background:#fff;border-radius:22px;padding:22px;display:grid;gap:24px}
+.pst h3{display:flex;align-items:center;gap:9px;font-size:16.5px;letter-spacing:-.02em;margin-bottom:12px}
+.pst h3 i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12.5px;font-weight:800;flex:none}
+.pst h3 em{font-style:normal;margin-left:auto;font-size:12.5px;font-weight:600;color:#8b7d83}
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.popt{all:unset;box-sizing:border-box;cursor:pointer;border:2px solid rgba(36,26,31,.12);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px;position:relative;background:#fff;transition:border-color .2s,box-shadow .2s}
+.popt:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.popt svg{width:22px;height:22px;color:#7b6d73;margin-bottom:4px}
+.popt b{font-size:15.5px;letter-spacing:-.02em}
+.popt span{font-size:12.5px;color:#7b6d73;line-height:1.4}
+.popt em{font-style:normal;font-weight:800;font-size:14.5px;margin-top:4px}
+.popt::after{content:"";position:absolute;top:13px;right:13px;width:18px;height:18px;border-radius:50%;border:2px solid rgba(36,26,31,.2)}
+.popt.on{border-color:var(--acc2);box-shadow:0 0 0 4px rgba(200,50,90,.12)}
+.popt.on svg{color:var(--acc2)}
+.popt.on::after{border-color:var(--acc2);background:var(--acc2);box-shadow:inset 0 0 0 4px #fff}
+.pnote{margin-top:10px;font-size:13px;color:#7b6d73;background:var(--paper);border-radius:12px;padding:10px 12px}
+.pnote b{color:var(--ink)}
+.rc{display:grid;grid-template-columns:1fr 1fr;background:#efe7e3;border-radius:14px;padding:4px;gap:4px}
+.rc button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:10px 6px;border-radius:11px;font-size:14.5px;font-weight:700;color:#6a5a61}
+.rc button small{display:block;font-size:11.5px;font-weight:600;opacity:.8}
+.rc button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(42,23,32,.1)}
+.rc button:focus-visible{outline:3px solid var(--acc2)}
+.pgap{display:grid;gap:12px;margin-top:12px}
+.fld{display:block}
+.fld>span{display:block;font-size:13.5px;font-weight:700;margin-bottom:6px}
+.fld>span i{font-style:normal;color:var(--acc2);margin-left:2px}
+.fld input{width:100%;height:52px;border:1.5px solid rgba(36,26,31,.16);border-radius:14px;background:#fff;padding:0 15px;font:inherit;font-size:16px;color:var(--ink)}
+.fld input:focus{outline:none;border-color:var(--acc2);box-shadow:0 0 0 4px rgba(200,50,90,.12)}
+.fld input.bad{border-color:#d33}
+.fld small{display:block;font-size:12.5px;color:#8b7d83;margin-top:5px}
+.chk{display:flex;align-items:flex-start;gap:9px;font-size:14px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--acc2);flex:none;margin-top:1px}
+.pagree{background:var(--paper);border-radius:14px;padding:13px 14px}
+.pagree details{margin-top:6px;font-size:12.5px;color:#7b6d73}
+.pagree summary{cursor:pointer;font-weight:700}
+.pagree ul{margin:6px 0 0 18px;line-height:1.7}
+.psubmit{all:unset;box-sizing:border-box;cursor:pointer;width:100%;height:58px;border-radius:16px;background:var(--acc2);color:#fff;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:16.5px;box-shadow:0 14px 28px -12px rgba(200,50,90,.8)}
+.psubmit:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.psubmit[disabled]{background:#b9aeb3;box-shadow:none}
+.psubmit small{font-size:13.5px;font-weight:800;background:rgba(255,255,255,.2);padding:3px 8px;border-radius:7px}
+.hid{display:none!important}
+.pdone{margin-top:28px;background:#fff;border-radius:24px;padding:clamp(24px,5vw,40px);text-align:center}
+.pdone .ck{width:64px;height:64px;border-radius:50%;background:var(--blush);display:grid;place-items:center;margin:0 auto 14px}
+.pdone .ck svg{width:32px;height:32px;color:var(--acc2)}
+.pdone h3{font-size:24px;letter-spacing:-.03em}
+.pdone .ld{margin-top:6px;color:#6b5c63}
+.kbox{margin:20px auto 0;max-width:520px;background:#fee500;color:#191919;border-radius:18px;padding:16px;text-align:left;display:flex;gap:12px}
+.kbox svg{width:32px;height:32px;flex:none}
+.kbox b{display:block;font-size:15.5px}
+.kbox p{font-size:14px}
+.psum{max-width:520px;margin:14px auto 0;text-align:left;background:var(--paper);border-radius:16px;padding:4px 16px}
+.psum .pl:last-child{border-bottom:0}
+@media (max-width:760px){.pgrid{grid-template-columns:1fr}.pbill{position:static}.pform{padding:18px}}
+.ptoast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translate(-50%,12px);background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:70;max-width:88vw;text-align:center}
+.ptoast.on{opacity:1;transform:translate(-50%,0)}
+
 .foot{padding:34px 18px calc(120px + env(safe-area-inset-bottom));text-align:center;font-size:12.5px;color:#8b7d83}
 
 /* 하단 고정 버튼 */
@@ -180,7 +253,7 @@ h2 .sf{font-family:"Nanum Myeongjo",serif;color:var(--acc2)}
   <h1 class="ap d2">신청 완료!<br>이제 <span class="sf">내 꽃 쇼핑몰</span>까지<br><span class="ac">한 걸음</span></h1>
   <p class="lede ap d3">상담 시간(<b>365일 오전 8시~밤 10시</b>) 안에 카카오톡으로 연락드려요 · 기다리지 않고 <b>지금 바로 시작</b>할 수도 있어요</p>
   <div class="ctas ap d4">
-   <a class="btn btn-p" href="https://leadgeny.kr/lpo.php?seq=4d7a6b7a4e7a4133" data-pay>결제 신청하고 바로 시작 <small>220,000원</small></a>
+   <a class="btn btn-p" href="#pay" data-pay>결제 신청하고 바로 시작 <small>220,000원</small></a>
    <a class="btn btn-g" href="http://pf.kakao.com/_GSdxmX/chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4C7.03 4 3 7.13 3 11c0 2.5 1.66 4.69 4.16 5.93l-.86 3.16c-.07.27.23.48.46.33l3.77-2.5c.48.06.97.08 1.47.08 4.97 0 9-3.13 9-7s-4.03-7-9-7Z"/></svg>카톡으로 먼저 물어보기</a>
   </div>
  </div>
@@ -241,6 +314,81 @@ h2 .sf{font-family:"Nanum Myeongjo",serif;color:var(--acc2)}
   </ol>
  </section>
 
+ <section class="sec pay" id="pay">
+  <p class="kick">결제 신청</p>
+  <h2>결제 방법만 고르면 <span class="sf">카톡으로 안내</span>해요</h2>
+  <p class="sub">카드와 현금 모두 220,000원(VAT 포함)이에요 · 신청서를 보내면 카드 결제 링크나 입금 계좌를 카카오톡으로 보내드려요</p>
+
+  <div class="pgrid" id="payForm">
+   <aside class="pbill" aria-label="주문 내역">
+    <div class="pbill-h"><small>주문 상품</small><b>가치플라워 꽃 쇼핑몰 분양</b></div>
+    <div class="pbill-b">
+     <div class="pl"><span>분양가</span><b>220,000원</b></div>
+     <div class="pl"><span>부가세</span><b>포함</b></div>
+     <div class="pl ok"><span>첫 1년 관리비</span><b>0원</b></div>
+     <div class="pl"><span>2년차부터 관리비<small class="nt">도메인 비용 포함</small></span><b>연 110,000원<small class="nt">월 약 9,200원 · 하루 약 301원</small></b></div>
+     <div class="ptot"><span>결제 금액</span><strong>220,000<small>원</small></strong></div>
+    </div>
+   </aside>
+
+   <div class="pform">
+    <div class="pst">
+     <h3><i>1</i>결제 방법</h3>
+     <div class="pm" role="radiogroup" aria-label="결제 방법">
+      <button type="button" class="popt on" data-m="card" role="radio" aria-checked="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg><b>카드 결제</b><span>카톡으로 받은 링크에서 결제</span><em>220,000원</em></button>
+      <button type="button" class="popt" data-m="cash" role="radio" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M2.5 21h19M12 3 2.5 8h19L12 3Z"/></svg><b>현금 (계좌이체)</b><span>카톡으로 받은 계좌로 입금</span><em>220,000원</em></button>
+     </div>
+     <p class="pnote">💡 현금으로 결제해도 <b>금액은 같아요</b> (할인 없음) · 카드 할부는 카드사 정책을 따라요</p>
+    </div>
+
+    <div class="pst hid" id="rcBlk">
+     <h3><i>2</i>증빙 서류<em>현금 결제만</em></h3>
+     <div class="rc" role="radiogroup" aria-label="증빙 종류">
+      <button type="button" class="on" data-r="personal" role="radio" aria-checked="true">현금영수증<small>개인 소득공제</small></button>
+      <button type="button" data-r="biz" role="radio" aria-checked="false">사업자 영수증<small>지출증빙</small></button>
+     </div>
+     <div class="pgap" id="rcPersonal">
+      <label class="chk"><input type="checkbox" id="sameNum" checked> 신청자 연락처로 현금영수증 받기</label>
+      <label class="fld hid" id="rcNumWrap"><span>현금영수증 받을 휴대폰 번호<i>*</i></span><input type="tel" id="rcNum" inputmode="numeric" placeholder="010-0000-0000" autocomplete="off"></label>
+     </div>
+     <div class="pgap hid" id="rcBiz">
+      <label class="fld"><span>사업자등록번호<i>*</i></span><input type="tel" id="bizNo" inputmode="numeric" placeholder="000-00-00000" autocomplete="off"></label>
+      <label class="fld"><span>상호</span><input type="text" id="bizName" placeholder="예: 가치꽃집" autocomplete="organization"></label>
+     </div>
+    </div>
+
+    <div class="pst">
+     <h3><i id="infoNo">2</i>신청자 정보</h3>
+     <div class="pgap" style="margin-top:0">
+      <label class="fld"><span>이름<i>*</i></span><input type="text" id="pName" placeholder="홍길동" autocomplete="name"></label>
+      <label class="fld"><span>연락처 (카카오톡 받을 번호)<i>*</i></span><input type="tel" id="pPhone" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel"><small>이 번호의 카카오톡으로 결제 안내가 가요</small></label>
+      <label class="fld hid" id="depWrap"><span>입금자명<i>*</i></span><input type="text" id="pDep" placeholder="통장에 찍힐 이름"><small>신청자와 다르면 꼭 적어 주세요 · 입금 확인에 써요</small></label>
+     </div>
+    </div>
+
+    <div class="pagree">
+     <label class="chk"><input type="checkbox" id="agree"> <span><b>[필수]</b> 결제 안내를 위한 개인정보 수집·이용에 동의해요</span></label>
+     <details><summary>내용 보기</summary><ul>
+      <li>수집 항목: 이름, 연락처, 결제 방법, 입금자명, 증빙 정보(현금영수증 번호 또는 사업자등록번호·상호)</li>
+      <li>이용 목적: 결제 안내 발송, 입금 확인, 영수증 발행, 쇼핑몰 개설 안내</li>
+      <li>보유 기간: 목적 달성 후 파기 · 단 관련 법령에 따라 보관이 필요한 정보는 그 기간 동안 보관</li>
+      <li>동의하지 않으면 결제 신청을 할 수 없어요</li>
+     </ul></details>
+    </div>
+
+    <button type="button" class="psubmit" id="paySubmit">결제 안내 받기 <small>220,000원</small></button>
+   </div>
+  </div>
+
+  <div class="pdone hid" id="payDone">
+   <div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+   <h3>결제 신청이 접수됐어요</h3>
+   <p class="ld" id="doneLead"></p>
+   <div class="kbox"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#191919"/><path d="M12 6.5c-3.04 0-5.5 1.92-5.5 4.28 0 1.54 1.11 2.85 2.77 3.47l-.52 1.93c-.04.15.12.27.25.2l2.31-1.42c.22.03.45.04.69.04 3.04 0 5.5-1.92 5.5-4.27S15.04 6.5 12 6.5Z" fill="#FEE500"/></svg><div><b>카카오톡을 확인해 주세요</b><p id="kText"></p></div></div>
+   <div class="psum" id="psum"></div>
+  </div>
+ </section>
+
  <section class="sec">
   <p class="kick">결제 전에 많이 물어봐요</p>
   <h2>자주 묻는 질문</h2>
@@ -254,11 +402,10 @@ h2 .sf{font-family:"Nanum Myeongjo",serif;color:var(--acc2)}
  </section>
 
  <section class="end">
-  <h2>오늘 신청하고<br><span class="sf">내 꽃 쇼핑몰</span> 열기</h2>
-  <p>결제 방법만 고르면 카카오톡으로 안내를 보내드려요</p>
+  <h2>아직 고민되세요?<br><span class="sf">카톡으로 먼저</span> 물어보세요</h2>
+  <p>상담 시간(365일 오전 8시~밤 10시) 안에 본사가 답해 드려요</p>
   <div class="ctas">
-   <a class="btn btn-p" href="https://leadgeny.kr/lpo.php?seq=4d7a6b7a4e7a4133" data-pay>결제 신청하기 <small>220,000원</small></a>
-   <a class="btn btn-g" href="http://pf.kakao.com/_GSdxmX/chat" target="_blank" rel="noopener">상담 먼저 받기</a>
+   <a class="btn btn-p" href="http://pf.kakao.com/_GSdxmX/chat" target="_blank" rel="noopener">카톡으로 물어보기</a>
   </div>
  </section>
  <p class="foot">가치플라워 · 꽃 쇼핑몰 분양</p>
@@ -267,16 +414,104 @@ h2 .sf{font-family:"Nanum Myeongjo",serif;color:var(--acc2)}
 </div>
 
 <div class="dock" id="dock"><div class="in">
- <a class="btn btn-p" href="https://leadgeny.kr/lpo.php?seq=4d7a6b7a4e7a4133" data-pay>결제 신청하고 바로 시작 <small>220,000원</small></a>
+ <a class="btn btn-p" href="#pay" data-pay>결제 신청서 작성하기 <small>220,000원</small></a>
  <a class="alt" href="http://pf.kakao.com/_GSdxmX/chat" target="_blank" rel="noopener">상담 먼저 받기</a>
 </div></div>
 
 <script>
 (function(){
- var app=document.getElementById('app'),dock=document.getElementById('dock'),hero=document.getElementById('top'),end=document.querySelector('.end');
- function upd(){var h=hero.offsetHeight,y=app.scrollTop,v=app.clientHeight;var er=end.getBoundingClientRect();var endVis=er.top<v&&er.bottom>0;dock.classList.toggle('on',y>h*0.6&&!endVis)}
+ var $=function(id){return document.getElementById(id)};
+ var app=$('app'),dock=$('dock'),hero=$('top'),pay=$('pay');
+
+ // 결제 버튼: 같은 페이지 신청서로 이동
+ function goPay(e){if(e)e.preventDefault();pay.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){try{history.replaceState(null,'','#pay')}catch(x){}},50)}
+ document.querySelectorAll('[data-pay]').forEach(function(a){a.addEventListener('click',goPay)});
+
+ // 하단 고정 버튼: 히어로를 지나면 보이고 신청서가 보이면 숨김
+ function upd(){var h=hero.offsetHeight,y=app.scrollTop,v=app.clientHeight;var r=pay.getBoundingClientRect();var payVis=r.top<v*0.85&&r.bottom>v*0.15;dock.classList.toggle('on',y>h*0.6&&!payVis)}
  app.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
+ if(location.hash==='#pay')setTimeout(function(){pay.scrollIntoView({block:'start'})},300);
+
  document.querySelectorAll('.faq details').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)document.querySelectorAll('.faq details').forEach(function(o){if(o!==d)o.open=false})})});
+
+ // ===== 결제 신청서 =====
+ var LEADGEN_SEQS=['4f4441774e446b3d']; // 리드젠 그룹 10_2 플라워F2_영업자결제 (uid 80049)
+ var GOOGLE_SHEET_URL='https://script.google.com/macros/s/AKfycbw-ljqZ2dQpaiAMwbOqQcbpt5Fg8Nm9l9KFFnHc_AuwsO0V3efuGiNh4TQG9QZ-vA9a/exec';
+ var SOURCE='가치플라워 결제신청';
+ var PRICE='220,000원';
+ var st={m:'card',r:'personal'};
+ function dig(s){return String(s||'').split('').filter(function(c){return c>='0'&&c<='9'}).join('')}
+ function fmtPhone(v){var d=dig(v).slice(0,11);if(d.length<4)return d;if(d.length<8)return d.slice(0,3)+'-'+d.slice(3);if(d.length===10)return d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6);return d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7)}
+ function fmtBiz(v){var d=dig(v).slice(0,10);if(d.length<4)return d;if(d.length<6)return d.slice(0,3)+'-'+d.slice(3);return d.slice(0,3)+'-'+d.slice(3,5)+'-'+d.slice(5)}
+ ['pPhone','rcNum'].forEach(function(id){$(id).addEventListener('input',function(e){e.target.value=fmtPhone(e.target.value);e.target.classList.remove('bad')})});
+ $('bizNo').addEventListener('input',function(e){e.target.value=fmtBiz(e.target.value);e.target.classList.remove('bad')});
+ ['pName','pDep'].forEach(function(id){$(id).addEventListener('input',function(e){e.target.classList.remove('bad')})});
+
+ var th,toastEl=document.createElement('div');toastEl.className='ptoast';toastEl.setAttribute('role','status');document.body.appendChild(toastEl);
+ function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(th);th=setTimeout(function(){toastEl.classList.remove('on')},2200)}
+
+ function render(){
+  document.querySelectorAll('.popt').forEach(function(b){var on=b.getAttribute('data-m')===st.m;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false')});
+  var cash=st.m==='cash';
+  $('rcBlk').classList.toggle('hid',!cash);$('depWrap').classList.toggle('hid',!cash);$('infoNo').textContent=cash?'3':'2';
+  document.querySelectorAll('.rc button').forEach(function(b){var on=b.getAttribute('data-r')===st.r;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false')});
+  $('rcPersonal').classList.toggle('hid',st.r!=='personal');$('rcBiz').classList.toggle('hid',st.r!=='biz');
+  $('rcNumWrap').classList.toggle('hid',$('sameNum').checked);
+ }
+ document.querySelectorAll('.popt').forEach(function(b){b.addEventListener('click',function(){st.m=b.getAttribute('data-m');render()})});
+ document.querySelectorAll('.rc button').forEach(function(b){b.addEventListener('click',function(){st.r=b.getAttribute('data-r');render()})});
+ $('sameNum').addEventListener('change',render);
+ render();
+
+ function fail(id,msg){var e=$(id);if(e){e.classList.add('bad');e.focus({preventScroll:true});e.scrollIntoView({behavior:'smooth',block:'center'})}toast(msg);return false}
+ function summary(){
+  var name=$('pName').value.trim(),phone=$('pPhone').value.trim();
+  var o={name:name,phone:phone,method:st.m==='card'?'카드 결제':'현금 (계좌이체)'};
+  if(st.m==='cash'){
+   o.dep=$('pDep').value.trim()||name;
+   if(st.r==='personal'){o.rcType='현금영수증';o.rcVal=$('sameNum').checked?phone:$('rcNum').value.trim()}
+   else{o.rcType='사업자 영수증 (지출증빙)';o.rcVal=$('bizNo').value.trim()+($('bizName').value.trim()?' · '+$('bizName').value.trim():'')}
+  }
+  return o;
+ }
+ function etcText(o){var a=['[결제신청] '+o.method+' '+PRICE];if(o.dep)a.push('입금자 '+o.dep);if(o.rcType)a.push(o.rcType+' '+o.rcVal);return a.join(' / ')}
+ function send(o){
+  var etc=etcText(o);
+  LEADGEN_SEQS.forEach(function(seq){
+   try{var fd=new FormData();fd.append('seq',seq);fd.append('nm',o.name);fd.append('hp',o.phone);fd.append('em','');fd.append('etc',etc);
+    fetch('https://leadgeny.kr/check/',{method:'POST',mode:'no-cors',body:fd,keepalive:true}).catch(function(){})}catch(e){}
+  });
+  try{var p=new URLSearchParams({name:o.name,phone:o.phone,email:'',kakaoId:'',source:SOURCE,interest:etc,ua:navigator.userAgent||''}).toString();
+   var url=GOOGLE_SHEET_URL+'?'+p;fetch(url,{mode:'no-cors',keepalive:true}).catch(function(){new Image().src=url})}catch(e){}
+ }
+ var busy=false;
+ $('paySubmit').addEventListener('click',function(){
+  if(busy)return;
+  var name=$('pName').value.trim(),pd=dig($('pPhone').value);
+  if(st.m==='cash'){
+   if(st.r==='personal'&&!$('sameNum').checked&&dig($('rcNum').value).length<10)return fail('rcNum','현금영수증 받을 번호를 적어 주세요');
+   if(st.r==='biz'&&dig($('bizNo').value).length!==10)return fail('bizNo','사업자등록번호 10자리를 적어 주세요');
+  }
+  if(!name)return fail('pName','이름을 적어 주세요');
+  if(pd.length<10||pd.slice(0,2)!=='01')return fail('pPhone','카카오톡 받을 휴대폰 번호를 확인해 주세요');
+  if(st.m==='cash'&&!$('pDep').value.trim())return fail('pDep','입금자명을 적어 주세요');
+  if(!$('agree').checked){$('agree').scrollIntoView({behavior:'smooth',block:'center'});return toast('개인정보 수집·이용에 동의해 주세요')}
+  busy=true;var b=$('paySubmit');b.disabled=true;b.textContent='보내는 중…';
+  var o=summary();send(o);setTimeout(function(){showDone(o)},700);
+ });
+ function row(k,v){var d=document.createElement('div');d.className='pl';var s=document.createElement('span');s.textContent=k;var b=document.createElement('b');b.textContent=v;d.appendChild(s);d.appendChild(b);return d}
+ function showDone(o){
+  var card=o.method==='카드 결제';
+  $('doneLead').textContent=o.name+' 사장님 · '+o.phone+' 카카오톡으로 결제 안내를 보내드려요';
+  $('kText').textContent=card?'카드 결제 링크를 보내드려요 · 링크에서 220,000원을 결제해 주세요':'입금 계좌를 보내드려요 · 220,000원을 입금해 주세요';
+  var s=$('psum');s.textContent='';
+  s.appendChild(row('결제 방법',o.method));s.appendChild(row('결제 금액',PRICE+' (VAT 포함)'));
+  if(o.dep)s.appendChild(row('입금자명',o.dep));
+  if(o.rcType)s.appendChild(row(o.rcType,o.rcVal));
+  $('payForm').classList.add('hid');$('payDone').classList.remove('hid');
+  document.querySelectorAll('[data-pay]').forEach(function(a){a.textContent='결제 신청 완료 · 카톡을 확인해 주세요'});
+  pay.scrollIntoView({behavior:'smooth',block:'start'});upd();
+ }
 })();
 </script>
 </body>
