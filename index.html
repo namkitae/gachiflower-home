@@ -698,234 +698,268 @@ function ref(n){n=Math.max(1,Math.min(100,n|0));$('rr').value=n;$('rn').textCont
 $('rr').addEventListener('input',function(){ref(+this.value)});
 $('pick').addEventListener('click',function(e){var b=e.target.closest('button');if(b)ref(+b.dataset.v)});
 /* mobile fixed cta after stage */
-function mcta(){var w=document.getElementById('kakaoFixedWrapper');if(w)w.classList.toggle('hidden',scrollY<stage.offsetTop+stage.offsetHeight-innerHeight*0.5);}
+function mcta(){var w=document.getElementById('lkFixed');if(w)w.classList.toggle('hidden',scrollY<stage.offsetTop+stage.offsetHeight-innerHeight*0.5);}
 addEventListener('scroll',mcta,{passive:true});mcta();
 })();
 </script>
 <!-- GF-KAKAO -->
 <script id="kakao-sdk-v1" src="https://developers.kakao.com/sdk/js/kakao.min.js"></script>
-<!-- ═══════════════════════════════════════════════════════════
-  가치부업 신청 모듈 (카카오싱크)
-  버튼 → 카카오 인증 → 신청 데이터 전송 → 같은 창에서 파이업 전자책 제안 페이지로 이동
-  랜딩페이지 </body> 바로 위에 통째로 붙여넣으세요.
-  · 본문 아무 곳에나 인라인 버튼을 더 두려면 [BUTTON] 블록을 복사
-  · 하단 고정 버튼이 필요 없으면 [FIXED] 블록 삭제
-  · 카카오 개발자센터 > 플랫폼 > Web 에 랜딩 도메인 등록 필수
-═══════════════════════════════════════════════════════════ -->
-
-<!-- ══ 폰트: Pretendard (신청 버튼 전용 / 랜딩 본문 폰트에는 영향 없음) ══ -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!-- ============================================================
+     가치플라워 쇼핑몰 창 — 카카오싱크 신청 버튼 (하단 고정 · 여러 랜딩에 붙여 넣기)
+     · 카카오 로그인: 이름·전화·이메일·성별·생일(월일) 수신
+     · 로그인 직후 바로 전송(리드젠 + 구글시트, mode=new)
+     · 완료 페이지 주소(COMPLETE_PAGE_URL)를 넣으면: 신청 직후 완료 페이지로 이동
+         주소 끝에 ?kid=카카오ID&need=design → 완료 페이지에서 디자인 선택 → 같은 줄 업데이트(mode=update)
+         광고 전환 태그(메타 Lead·구글 generate_lead)도 완료 페이지에서 처리
+     · 완료 페이지 주소를 비우면: 이 페이지 안에서 디자인 선택 팝업 → 완료 팝업
+     · 배포 링크 뒤에 &s=01 처럼 영업자 코드를 붙이면 랜딩명에 자동으로 붙음
+     ▼ 자주 바꾸는 값은 아래 스크립트의 "설정 영역"에서 ▼
+============================================================= -->
 
 <style>
-  /* ---- 신청 버튼 폰트 ---- */
-  .kakao-cta,#kakaoFixedBtn{
-    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif !important;
-    -webkit-font-smoothing:antialiased;
-  }
-
-  /* ---- 카카오 버튼 ---- */
-  .kakao-cta{
-    display:inline-flex;align-items:center;justify-content:center;gap:12px;
-    background:#FEE500;color:#191919;font-weight:700;font-size:19px;
-    padding:20px 36px;border-radius:14px;border:none;cursor:pointer;
-    letter-spacing:-.02em;
-    transition:transform .2s,box-shadow .3s,background .2s;
-    box-shadow:0 10px 30px -8px rgba(254,229,0,.45);
-  }
-  .kakao-cta:hover:not(:disabled){transform:translateY(-2px);background:#FFE812;box-shadow:0 16px 40px -8px rgba(254,229,0,.6)}
-  .kakao-cta .kicon{width:22px;height:22px;flex-shrink:0}
-  .kakao-cta.lg{font-size:20px;padding:22px 38px}
-  .kakao-cta.full{width:100%;max-width:420px}
-  .kakao-cta-wrap{display:flex;justify-content:center;width:100%}
-  @keyframes textBlink{0%,100%{opacity:1}50%{opacity:.3}}
-  .kakao-normal-btn:not(:disabled) .kakao-btn-text{animation:textBlink 1.5s ease-in-out infinite}
-  .kakao-normal-btn:hover .kakao-btn-text{animation:none !important}
-  #kakaoFixedBtn:not(:disabled) #kakaoFixedBtnText{animation:textBlink 1.5s ease-in-out infinite}
-  #kakaoFixedBtn:hover #kakaoFixedBtnText{animation:none !important}
-
-  /* ---- 하단 고정 버튼 ---- */
-  #kakaoFixedWrapper{
-    position:fixed;bottom:0;left:0;right:0;width:100%;padding:20px;
-    /* 밝은 배경 랜딩용 (기본) */
-    background:linear-gradient(to top,rgba(255,255,255,.97) 0%,rgba(255,255,255,.88) 70%,rgba(255,255,255,0) 100%);
-    /* 어두운 배경 랜딩이면 위 줄 대신 아래 줄 사용
-    background:linear-gradient(to top,rgba(10,10,10,.96) 0%,rgba(10,10,10,.88) 70%,rgba(10,10,10,0) 100%); */
-    z-index:50;pointer-events:none;
-    transform:translateY(0);opacity:1;
-    transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s ease;
-  }
-  #kakaoFixedWrapper.hidden{transform:translateY(130%);opacity:0;pointer-events:none}
-  #kakaoFixedBtn{
-    width:100%;max-width:520px;height:64px;background:#FEE500;border:none;border-radius:16px;
-    font-size:19px;font-weight:700;color:#191919;cursor:pointer;
-    display:flex;align-items:center;justify-content:center;gap:12px;
-    transition:all .3s ease;margin:0 auto;
-    box-shadow:0 8px 30px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.05);
-    pointer-events:all;letter-spacing:-.02em;
-  }
-  #kakaoFixedBtn:hover:not(:disabled){background:#FFE812;transform:translateY(-3px);box-shadow:0 14px 36px rgba(254,229,0,.5)}
-  #kakaoFixedBtn:disabled,.kakao-normal-btn:disabled{background:#3a3a3a !important;color:#7a7a7a !important;cursor:not-allowed !important;box-shadow:none !important}
-  @media(max-width:768px){
-    #kakaoFixedWrapper{padding:14px}
-    #kakaoFixedBtn{height:60px;font-size:18px}
-  }
-
+  .lk-btn{width:100%;max-width:440px;height:60px;background:#FEE500;border:0;border-radius:999px;font-size:18px;font-weight:800;color:#191919;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;font-family:inherit;box-shadow:0 8px 22px rgba(240,200,0,.35)}
+  .lk-btn:hover{background:#FADA0A}
+  .lk-btn:disabled{background:#E6E6E6;color:#9E9E9E;cursor:not-allowed;box-shadow:none}
+  .lk-kch{width:26px;height:26px;border-radius:50%;background:#191919;display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .lk-kch svg{width:16px;height:16px}
+  @keyframes lkBlink{0%,100%{opacity:1}50%{opacity:.45}}
+  .lk-btn:not(:disabled) .lk-btn-text{animation:lkBlink 1.5s ease-in-out infinite}
+  .lk-btn:hover .lk-btn-text{animation:none}
+  #lkFixed{position:fixed;left:0;right:0;bottom:0;z-index:9990;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,#f7f2e8 0%,rgba(247,242,232,.92) 75%,rgba(247,242,232,0) 100%);pointer-events:none}
+  #lkFixed .lk-btn{margin:0 auto;max-width:560px;pointer-events:auto}
+  @media(max-width:768px){.lk-btn{height:56px;font-size:17px}}
+  /* 팝업 (완료 페이지 주소를 비웠을 때만 사용) */
+  .lk-modal{position:fixed;inset:0;z-index:10000;background:rgba(13,42,31,.68);display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;font-family:inherit}
+  .lk-modal[hidden]{display:none}
+  .lk-card{width:100%;max-width:420px;max-height:calc(100vh - 40px);overflow-y:auto;background:#fff;border-radius:24px;padding:30px 28px 26px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.4);animation:lkPop .22s ease;box-sizing:border-box}
+  @keyframes lkPop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+  .lk-brand{display:inline-block;margin:0 0 20px;padding:6px 14px;border-radius:999px;background:#e9f6f0;color:#123a2b;font-size:13.5px;font-weight:800}
+  .lk-chk{width:64px;height:64px;border-radius:50%;background:#ff5f84;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;box-shadow:0 10px 24px rgba(255,95,132,.35)}
+  .lk-card h3{margin:0;font-size:22px;font-weight:800;line-height:1.4;letter-spacing:-.6px;color:#14201b;word-break:keep-all}
+  .lk-card p{margin:12px 0 0;font-size:15.5px;line-height:1.7;color:#5d6b64;word-break:keep-all}
+  .lk-ok{width:100%;min-height:54px;margin-top:24px;border:0;border-radius:999px;background:#ff5f84;color:#fff;font-size:17px;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:0 10px 24px rgba(255,95,132,.3)}
+  .lk-ok:hover{background:#e23a62}
+  .lk-ask-step{margin:0!important;font-size:13.5px!important;font-weight:800;color:#ff5f84!important}
+  .lk-ask-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+  .lk-ask-opt{min-height:48px;padding:8px 6px;border:1.5px solid #e4dccb;border-radius:12px;background:#fff;font-size:14.5px;font-weight:700;color:#2c3a34;font-family:inherit;cursor:pointer;word-break:keep-all}
+  .lk-ask-opt:hover{border-color:#123a2b}
+  .lk-ask-opt.sel{background:#123a2b;border-color:#123a2b;color:#fff}
+  .lk-ask-go:disabled{background:#f3b5c4;cursor:not-allowed;box-shadow:none}
 </style>
 
-
-<!-- ══ [FIXED] 하단 고정 신청 버튼 ══ -->
-<div id="kakaoFixedWrapper">
-  <button type="button" id="kakaoFixedBtn" disabled="">
-    <svg viewBox="0 0 24 24" fill="none" style="width:26px;height:26px"><circle cx="12" cy="12" r="10" fill="#191919"></circle><path d="M12 7C9.23858 7 7 8.73519 7 10.8846C7 12.2869 8.01088 13.4737 9.52022 14.0343L9.05493 15.7844C9.01673 15.9215 9.15429 16.0373 9.27918 15.9666L11.3804 14.6797C11.5774 14.7066 11.7823 14.7216 12 14.7216C14.7614 14.7216 17 12.986 17 10.8366C17 8.68718 14.7614 7 12 7Z" fill="#FEE500"></path></svg>
-    <span id="kakaoFixedBtnText">카톡으로 신청하기</span>
-  </button>
+<!-- 하단 고정 버튼 -->
+<div id="lkFixed">
+  <button type="button" class="lk-btn lk-kakao-btn"><span class="lk-kch" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4.5C7.3 4.5 3.5 7.46 3.5 11.1c0 2.36 1.6 4.43 4 5.6l-.82 3.02c-.07.26.22.47.45.32l3.6-2.38c.42.04.84.06 1.27.06 4.7 0 8.5-2.96 8.5-6.6S16.7 4.5 12 4.5z" fill="#FEE500"></path></svg></span><span class="lk-btn-text">쇼핑몰 창업 신청</span></button>
 </div>
 
+<!-- 디자인 선택 팝업 (완료 페이지 주소를 비웠을 때만) -->
+<div class="lk-modal" id="lkAsk" role="dialog" aria-modal="true" aria-labelledby="lkAskT" hidden="">
+  <div class="lk-card">
+    <p class="lk-ask-step">신청이 거의 끝났어요</p>
+    <h3 id="lkAskT">마음에 드는 디자인을<br>골라 주세요</h3>
+    <div class="lk-ask-grid">
+      <button type="button" class="lk-ask-opt" data-v="A 와인">A 와인</button>
+      <button type="button" class="lk-ask-opt" data-v="B 포레스트">B 포레스트</button>
+      <button type="button" class="lk-ask-opt" data-v="C 로즈">C 로즈</button>
+      <button type="button" class="lk-ask-opt" data-v="상담후결정">상담 후 결정</button>
+    </div>
+    <button type="button" class="lk-ok lk-ask-go" disabled="">신청 마치기</button>
+  </div>
+</div>
 
-<!-- ══ 카카오싱크 신청 처리 (리드젠 + 구글시트) ══ -->
+<!-- 완료 팝업 (완료 페이지 주소를 비웠을 때만) -->
+<div class="lk-modal" id="lkDone" role="dialog" aria-modal="true" aria-labelledby="lkDoneT" hidden="">
+  <div class="lk-card">
+    <span class="lk-brand">🌷 가치플라워 쇼핑몰 창</span>
+    <div class="lk-chk" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div>
+    <h3 id="lkDoneT">가치플라워 창 신청이<br>완료되었습니다</h3>
+    <p>상담 신청 순서대로<br>빠르게 연락드리겠습니다.</p>
+    <button type="button" class="lk-ok">확인</button>
+  </div>
+</div>
+
 <script>
-(function() {
-    // ===== 신청 설정 =====
-    const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbw-ljqZ2dQpaiAMwbOqQcbpt5Fg8Nm9l9KFFnHc_AuwsO0V3efuGiNh4TQG9QZ-vA9a/exec';
-    const USE_GOOGLE_SHEET = true;
-    const UTM_SOURCE = '가치창업';                        // ★ 랜딩/광고별로 변경
-    const COMPLETE_PAGE_URL = 'https://leadgeny.kr/i/FIT';   // 파이업 전자책 제안 페이지 공개 주소
+(function(){
+  /* =====================================================
+     &#x2699;&#xfe0f; 설정 영역 (&#x2705; 수정가능 / &#x1f6ab; 수정금지)
+     ===================================================== */
+  // &#x1f6ab; 수정금지 — 카카오 JavaScript 키 (가치플라워 앱)
+  var KAKAO_JS_KEY = 'e0b2a70a1e944b0a9dc1813931550b4a';
+  // &#x1f6ab; 수정금지 — 카카오톡 채널 공개 ID (pf.kakao.com/_GSdxmX) · 참고용
+  var CHANNEL_PUBLIC_ID = '_GSdxmX';
+  // &#x2705; 요청할 동의항목 — 가치플라워 앱은 출생연도(birthyear) 권한이 없어 생일(birthday)을 받음
+  var KAKAO_SCOPE = 'name,phone_number,account_email,gender,birthday,plusfriends';
+  // &#x2705; 시트 '홈페이지' — 영업자 코드가 뒤에 자동으로 붙음 (예: F1플라워_01)
+  var LANDING_NAME = 'F1플라워';
+  // &#x2705; 영업자 구분 파라미터 이름 (배포 링크: 랜딩주소&s=01)
+  var SALES_PARAM = 's';
+  // &#x2705; 완료 페이지 주소 — 넣으면 신청 직후 이동(디자인 선택·전환 태그는 완료 페이지에서), 비우면 이 페이지에서 팝업
+  var COMPLETE_PAGE_URL = 'https://leadgeny.kr/i/FMM';
+  // 리드젠 그룹 — enabled(켜고 끄기)·name(메모)만 수정, seq는 수정금지
+  var LEADGEN_CONFIGS = [
+    { enabled: true,  seq: '4f4441774e44633d', name: '1번-플라워F0_전체디비통합' },
+    { enabled: true,  seq: '4f4441774e44673d', name: '2번-플라워F1_가망영업자' },
+    { enabled: false, seq: '',                 name: '3번-여유1' },
+    { enabled: false, seq: '',                 name: '4번-여유2' }
+  ];
+  // 구글시트 웹앱 (가치플라워) — 시트를 새로 만들 때만 교체
+  var SHEET_URL = 'https://script.google.com/macros/s/AKfycbxMadhxmwJ8XboAdCgGSNCwQyAUV2U5nLA6FN5P-mkDBvRz58dqIA6D9bX50dl-PR5gbg/exec';
+  // &#x2705; 문제 생기면 true — 화면 맨 위에 진행 상태 표시 (평소엔 false)
+  var DEBUG_MODE = false;
+  /* =====================================================
+     &#x26a0;&#xfe0f; 이 아래는 수정하지 마세요
+     ===================================================== */
 
-    // ===== 리드젠 저장소 설정 - 필요한 것만 활성화하세요! =====
-    const LEADGEN_CONFIGS = [
-        {
-            enabled: true,  // 1) 부업 카씽 메인저장소 (필수 - 변경 금지)
-            seq: '4e7a6b334e7a513d',
-            isMain: true   // 채널 추가 여부 판단용 (메인 DB 전용)
-        },
-        {
-            enabled: true,  // 2) 부업F0_유입통합
-            seq: '4e7a6b334e7a4d3d',
-            isMain: false
-        },
-        {
-            enabled: false, // 3) 육성+퍼널 — seq 입력 후 true로 변경
-            seq: '',
-            isMain: false
-        },
-        {
-            enabled: false, // 4) 퍼널 — seq 입력 후 true로 변경
-            seq: '',
-            isMain: false
-        },
-        {
-            enabled: false, // 5) 광고관리 — seq 입력 후 true로 변경
-            seq: '',
-            isMain: false
-        }
-    ];
+  function showStatus(msg){
+    if(window.console) console.log('[카카오싱크] '+msg);
+    if(!DEBUG_MODE) return;
+    var box=document.getElementById('lkDebug');
+    if(!box){ box=document.createElement('div'); box.id='lkDebug'; box.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99999;background:#111;color:#0f0;font:12px/1.5 monospace;padding:6px 10px;white-space:pre-wrap;word-break:break-all'; document.body.appendChild(box); }
+    box.textContent=msg;
+  }
 
-    // ===== 아래는 수정하지 마세요 =====
-    const APP_KEY = '5deac49d52b2a0a134a3f6b60eedf97a';
-    const BTN_TEXT = '카톡으로 신청하기';
+  /* 영업자 코드: 이 페이지 주소 → 바깥 페이지 주소 → 이전 주소 순서로 찾기 */
+  function readCode(){
+    function pick(search){ if(!search) return ''; var m=String(search).match(new RegExp('[?&]'+SALES_PARAM+'=([^&#]+)','i')); if(!m) return '';
+      try{ return decodeURIComponent(m[1].replace(/\+/g,' ')).trim(); }catch(e){ return String(m[1]).trim(); } }
+    var c=pick(location.search);
+    if(!c){ try{ c=pick(parent.location.search); }catch(e){} }
+    if(!c){ try{ c=pick(top.location.search); }catch(e){} }
+    if(!c){ try{ var r=(document.referrer||'').split('?')[1]; if(r) c=pick('?'+r); }catch(e){} }
+    try{ if(c) sessionStorage.setItem('lk_code',c); else c=sessionStorage.getItem('lk_code')||''; }catch(e){}
+    return c;
+  }
+  var SALES_CODE=readCode();
+  var LANDING_FULL=LANDING_NAME+(SALES_CODE?'_'+SALES_CODE:'');
+  showStatus(LANDING_FULL+' / 영업자 코드: '+(SALES_CODE||'(없음)'));
 
-    const normalBtns = document.querySelectorAll('.kakao-normal-btn');
-    const fixedBtn = document.getElementById('kakaoFixedBtn');
-    const fixedBtnText = document.getElementById('kakaoFixedBtnText');
-    let isProcessing = false;
+  function landingLink(){ try{ if(window.top && window.top.location.href) return window.top.location.href; }catch(e){} return document.referrer || location.href; }
+  function device(){ try{ var ua=navigator.userAgent||'', os='기타', br='';
+      if(/iPhone|iPad|iPod/i.test(ua)) os='iPhone'; else if(/Android/i.test(ua)) os='Android'; else if(/Windows/i.test(ua)) os='Windows'; else if(/Macintosh|Mac OS X/i.test(ua)) os='Mac';
+      if(/KAKAOTALK/i.test(ua)) br='카카오톡'; else if(/NAVER/i.test(ua)) br='네이버앱'; else if(/Whale/i.test(ua)) br='Whale'; else if(/SamsungBrowser/i.test(ua)) br='삼성'; else if(/Edg/i.test(ua)) br='Edge'; else if(/Chrome|CriOS/i.test(ua)) br='Chrome'; else if(/Safari/i.test(ua)) br='Safari';
+      return br ? os+' '+br : os; }catch(e){ return ''; } }
+  /* 생일 MMDD → MM-DD */
+  function fmtBirthday(b){ b=String(b||''); return /^\d{4}$/.test(b) ? b.slice(0,2)+'-'+b.slice(2) : b; }
 
-    if (!window.Kakao) {
-        const sc = document.createElement('script');
-        sc.src = 'https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js';
-        sc.onload = () => { Kakao.init(APP_KEY); enableButtons(); };
-        sc.onerror = () => console.error('카카오 SDK 로드 실패');
-        document.head.appendChild(sc);
-    } else {
-        if (!Kakao.isInitialized()) Kakao.init(APP_KEY);
-        enableButtons();
-    }
-    function enableButtons(){
-        normalBtns.forEach(b => { b.disabled = false; });
-        if (fixedBtn) fixedBtn.disabled = false;
-    }
-    function disableButtons(){
-        normalBtns.forEach(b => { b.disabled = true; const t=b.querySelector('.kakao-btn-text'); if(t)t.textContent='신청중...'; });
-        if (fixedBtn) { fixedBtn.disabled = true; fixedBtnText.textContent = '신청중...'; }
-    }
-    function restoreButtons(){
-        normalBtns.forEach(b => { b.disabled = false; const t=b.querySelector('.kakao-btn-text'); if(t)t.textContent=BTN_TEXT; });
-        if (fixedBtn) { fixedBtn.disabled = false; fixedBtnText.textContent = BTN_TEXT; }
-    }
-    function saveToGoogleSheet(u, consultType){
-        if(!USE_GOOGLE_SHEET) return;
-        try{
-            const params = new URLSearchParams({
-                name: u.name||'', phone: u.phone||'', email: u.email||'',
-                kakaoId: String(u.id)||'', source: UTM_SOURCE||'', interest: consultType||'',
-                ua: navigator.userAgent||''   // 시트 I열(디바이스) 기록용
-            }).toString();
-            const url = GOOGLE_SHEET_URL + '?' + params;
-            // keepalive: 완료페이지로 바로 이동해도 전송이 끊기지 않게 함
-            try { fetch(url, { mode:'no-cors', keepalive:true }).catch(() => { new Image().src = url; }); }
-            catch(_) { new Image().src = url; }
-        }catch(e){ console.error('구글 시트 오류:',e); }
-    }
-    function sendToLeadgen(u, consultType){
-        LEADGEN_CONFIGS.filter(c => c.enabled && c.seq).forEach((cfg, i) => {
-            const fd = new FormData();
-            fd.append('seq', cfg.seq);
-            fd.append('nm', u.name);
-            fd.append('hp', u.phone);
-            fd.append('em', u.email);
-            fd.append('v_birth', String(u.id));
-            fd.append('etc', consultType||'');
-            fd.append('result_url', COMPLETE_PAGE_URL);
-            fetch('https://leadgeny.kr/check/', { method:'POST', body:fd, keepalive:true })   // 페이지 이동 중에도 전송 유지
-              .catch(e => console.error('리드젠 오류 (그룹 '+(i+1)+'):', e));
-        });
-    }
-    async function handleKakaoLogin(){
-        if (isProcessing) return;
-        isProcessing = true; disableButtons();
-        try {
-            await Kakao.Auth.login({
-                scope: 'name,phone_number,account_email',
-                success: processAfterLogin,
-                fail: (err) => { console.error('로그인 실패:',err); isProcessing=false; restoreButtons(); }
-            });
-        } catch(e){
-            if (Kakao.Auth.getAccessToken()) processAfterLogin();
-            else { isProcessing=false; restoreButtons(); }
-        }
-    }
-    async function processAfterLogin(){
-        try {
-            const r = await Kakao.API.request({ url:'/v2/user/me' });
-            const u = {
-                id: r.id,
-                name: r.kakao_account?.name || '',
-                phone: r.kakao_account?.phone_number || '',
-                email: r.kakao_account?.email || ''
-            };
-            if (u.phone.startsWith('+82 ')) u.phone = '0' + u.phone.substring(4);
-            // 상담 유형은 비워 두고 기존 저장소에 신청 정보를 전송합니다.
-            saveToGoogleSheet(u, '');
-            sendToLeadgen(u, '');
+  function sendLeadgen(d){
+    LEADGEN_CONFIGS.filter(function(c){ return c.enabled && c.seq; }).forEach(function(c){
+      var fd=new FormData(); fd.append('seq',c.seq); fd.append('nm',d.nm); fd.append('hp',d.hp); fd.append('em',d.email); fd.append('result_url',COMPLETE_PAGE_URL);
+      try{ fetch('https://leadgeny.kr/check/',{method:'POST',body:fd,mode:'no-cors',keepalive:true}).catch(function(e){ console.error(c.name+' 오류',e); }); }catch(e){}
+    });
+  }
+  function sendSheet(d){
+    if(!SHEET_URL) return;
+    var url=SHEET_URL+'?'+new URLSearchParams(d).toString();
+    try{ fetch(url,{method:'GET',mode:'no-cors',keepalive:true,credentials:'omit'}).catch(function(){ new Image().src=url; }); }catch(e){ new Image().src=url; }
+  }
 
-            normalBtns.forEach(button => {
-                const label = button.querySelector('.kakao-btn-text');
-                if (label) label.textContent = '이동중...';
-            });
-            if (fixedBtnText) fixedBtnText.textContent = '이동중...';
-            window.location.assign(COMPLETE_PAGE_URL);
-        } catch(e){
-            console.error('처리 오류:',e);
-            isProcessing = false; restoreButtons();
-        }
-    }
+  /* ---- 카카오 SDK (미리 불러오기) ---- */
+  var sdk='idle';
+  function initKakao(){ try{ if(!Kakao.isInitialized()) Kakao.init(KAKAO_JS_KEY); sdk='ready'; showStatus('SDK 준비 완료'); }catch(e){ sdk='error'; showStatus('SDK 초기화 오류: '+(e&&e.message?e.message:e)); } }
+  function loadKakao(){
+    if(window.Kakao){ if(sdk!=='ready') initKakao(); return; }
+    if(sdk==='loading') return; sdk='loading'; showStatus('SDK 불러오는 중…');
+    var sc=document.createElement('script'); sc.src='https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js';
+    sc.onload=initKakao;
+    sc.onerror=function(){ sdk='error'; showStatus('SDK 로드 실패 — 네트워크 또는 보안정책 확인 필요'); };
+    (document.head||document.documentElement).appendChild(sc);
+  }
+  loadKakao();
 
-    normalBtns.forEach(b => b.addEventListener('click', handleKakaoLogin));
-    if (fixedBtn) fixedBtn.addEventListener('click', handleKakaoLogin);
-    // 완료페이지에서 뒤로가기로 돌아왔을 때 버튼이 '이동중...'으로 잠겨 있지 않게 복구
-    window.addEventListener('pageshow', e => { if (e.persisted) { isProcessing = false; restoreButtons(); } });
+  /* ---- 팝업 공통 ---- */
+  var ask=document.getElementById('lkAsk'), modal=document.getElementById('lkDone');
+  [ask,modal].forEach(function(el){ try{ if(el && el.parentNode!==document.body) document.body.appendChild(el); }catch(e){} });
+  function lockScroll(on){ document.documentElement.style.overflow=on?'hidden':''; document.body.style.overflow=on?'hidden':''; }
+  function closeDone(){ if(!modal) return; modal.hidden=true; lockScroll(false); }
+  function openDone(){
+    if(!modal){ alert('가치플라워 창 신청이 완료되었습니다.'); return; }
+    modal.hidden=false; lockScroll(true);
+    var ok=modal.querySelector('.lk-ok'); if(ok) ok.focus();
+  }
+  if(modal){
+    modal.querySelector('.lk-ok').addEventListener('click',closeDone);
+    modal.addEventListener('click',function(e){ if(e.target===modal) closeDone(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !modal.hidden) closeDone(); });
+  }
+
+  /* ---- 신청 중 버튼 잠금 ---- */
+  var busy=false, btns=[].slice.call(document.querySelectorAll('.lk-kakao-btn'));
+  function setBusy(on){ busy=on; btns.forEach(function(b){ if(!b._label) b._label=b.innerHTML; b.disabled=on; if(on) b.textContent='신청 중…'; else b.innerHTML=b._label; }); }
+  /* 완료 페이지에서 뒤로가기로 돌아왔을 때 버튼 잠금 풀기 */
+  window.addEventListener('pageshow',function(e){ if(e.persisted) setBusy(false); });
+
+  /* ---- 디자인 선택 팝업 (완료 페이지 주소가 없을 때) ---- */
+  var askBtn=ask?ask.querySelector('.lk-ask-go'):null, pending=null;
+  if(ask){
+    [].forEach.call(ask.querySelectorAll('.lk-ask-opt'),function(b){ b.addEventListener('click',function(){
+      [].forEach.call(ask.querySelectorAll('.lk-ask-opt'),function(x){ x.classList.remove('sel'); }); b.classList.add('sel'); askBtn.disabled=false;
+    }); });
+    askBtn.addEventListener('click',function(){
+      if(!pending) return;
+      var o=ask.querySelector('.lk-ask-opt.sel'); if(o) pending.design=o.getAttribute('data-v');
+      pending.mode='update'; sendSheet(pending);
+      showStatus('디자인 업데이트 — '+pending.design);
+      askBtn.disabled=true; askBtn.textContent='처리 중…';
+      setTimeout(function(){ ask.hidden=true; askBtn.textContent='신청 마치기'; pending=null; setBusy(false); openDone(); },500);
+    });
+  }
+  function openAsk(d){
+    pending=d;
+    if(!ask){ setBusy(false); openDone(); return; }
+    [].forEach.call(ask.querySelectorAll('.lk-ask-opt'),function(x){ x.classList.remove('sel'); });
+    askBtn.disabled=true; ask.hidden=false; lockScroll(true);
+  }
+
+  /* ---- 완료 페이지로 이동 (주소에는 ID와 안 고른 항목만, 이름·전화번호는 넣지 않음) ---- */
+  function goComplete(d){
+    try{ sessionStorage.setItem('lk_pending',JSON.stringify(d)); }catch(e){}
+    var sep=COMPLETE_PAGE_URL.indexOf('?')>-1?'&':'?';
+    var url=COMPLETE_PAGE_URL+sep+'kid='+encodeURIComponent(d.kakao_id)+'&need='+(d.design?'':'design');
+    showStatus('완료 페이지로 이동');
+    setTimeout(function(){ location.href=url; },700);
+  }
+
+  /* ---- 카카오 로그인 → 전송 ---- */
+  function start(){
+    if(busy) return;
+    if(!window.Kakao || sdk!=='ready'){ loadKakao(); alert('카카오 연결을 준비 중입니다. 잠시 후 다시 눌러 주세요.'); return; }
+    setBusy(true); showStatus('로그인 창 호출 중…');
+    Kakao.Auth.login({
+      scope:KAKAO_SCOPE,
+      success:afterLogin,
+      fail:function(err){ showStatus('로그인 실패: '+JSON.stringify(err)); setBusy(false); }
+    });
+  }
+  function afterLogin(){
+    Kakao.API.request({url:'/v2/user/me'}).then(function(r){
+      var acc=r.kakao_account||{}, phone=acc.phone_number||'';
+      if(phone.indexOf('+82 ')===0) phone='0'+phone.substring(4);
+      var q=new URLSearchParams(location.search);
+      var d={
+        mode:'new',
+        nm:acc.name||'', hp:phone, email:acc.email||'',
+        gender:acc.gender==='male'?'남':(acc.gender==='female'?'여':''),
+        birthday:fmtBirthday(acc.birthday), kakao_id:String(r.id||''),
+        design:'',
+        code:SALES_CODE, landing_name:LANDING_FULL, landing_link:landingLink(),
+        form:'kakao',
+        utm_source:q.get('utm_source')||'', utm_medium:q.get('utm_medium')||'', utm_campaign:q.get('utm_campaign')||'', utm_content:q.get('utm_content')||'',
+        device:device()
+      };
+      showStatus('정보 수신 — '+(d.nm||'이름없음')+' / '+(d.hp||'전화없음'));
+      /* 1차 전송: 카씽 직후 바로 (리드젠 + 시트) */
+      sendLeadgen(d); sendSheet(d);
+      if(COMPLETE_PAGE_URL){ goComplete(d); return; }   /* 전환 태그는 완료 페이지에서 */
+      if(window.fbq) fbq('track','Lead');
+      if(window.gtag) gtag('event','generate_lead');
+      setTimeout(function(){ openAsk(d); },400);
+    }).catch(function(e){ showStatus('사용자 정보 조회 실패: '+(e&&e.message?e.message:JSON.stringify(e))); setBusy(false); });
+  }
+  btns.forEach(function(b){ b.addEventListener('click',start); });
 })();
 </script>
-<script>(function(){function go(e){e.preventDefault();var b=document.getElementById("kakaoFixedBtn");if(b&&!b.disabled)b.click();}document.querySelectorAll("[data-apply]").forEach(function(a){a.addEventListener("click",go)});})();</script><script>(function(){var w=document.getElementById("kakaoFixedWrapper"),s=document.getElementById("top");function f(){if(w&&s)w.classList.toggle("hidden",scrollY<s.offsetTop+s.offsetHeight-innerHeight*0.5)}f();addEventListener("scroll",f,{passive:true})})();</script><style>#kakaoFixedWrapper{z-index:55}</style>
+<!-- ===== 카카오싱크 신청 끝 ===== -->
+<script>(function(){function fb(){return document.querySelector("#lkFixed .lk-kakao-btn");}function go(e){e.preventDefault();var b=fb();if(b&&!b.disabled)b.click();}document.querySelectorAll("[data-apply]").forEach(function(a){a.addEventListener("click",go)});var w=document.getElementById("lkFixed"),s=document.getElementById("top");function f(){if(w&&s)w.classList.toggle("hidden",scrollY<s.offsetTop+s.offsetHeight-innerHeight*0.5)}f();addEventListener("scroll",f,{passive:true})})();</script><style>#lkFixed{transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s ease}#lkFixed.hidden{transform:translateY(130%);opacity:0}#lkFixed.hidden .lk-btn{pointer-events:none}</style>
 <!-- /GF-KAKAO -->
 </body>
 </html>
