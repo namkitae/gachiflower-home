@@ -22,3 +22,6 @@ User-agent: Yeti
 Allow: /
 
 Sitemap: https://gachiflower.com/sitemap.xml
+
+# Daum 웹마스터도구 인증 (지우면 안 됨)
+#DaumWebMasterTool:38960d443129af5d5410f2b0138e349de8a828b8b959e2186d36d1c693bb6f07:m1kAuN4/ycfn4VlxFsfN/g==
