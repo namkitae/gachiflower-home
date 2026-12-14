@@ -319,6 +319,12 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{fon
 .rl-two-c span{display:block;margin-top:4px;font-size:13.5px;line-height:1.55;color:rgba(255,255,255,.72)}
 .rl-two>p{grid-column:1/-1;margin:0;font-size:14px;color:rgba(255,255,255,.7);border-top:1px solid rgba(255,255,255,.14);padding-top:14px}
 .rl-two>p b{color:#fff}
+.rl-live{grid-column:1/-1;display:flex;align-items:center;gap:12px;background:rgba(255,95,132,.14);border:1px solid rgba(255,138,167,.35);border-radius:16px;padding:14px 18px}
+.rl-live .tg{display:inline-flex;align-items:center;gap:7px;flex:none;background:#fff;color:var(--plum);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:900}
+.rl-live .tg i{width:8px;height:8px;border-radius:50%;background:#2fb36b;box-shadow:0 0 0 3px rgba(47,179,107,.25)}
+.rl-live .tx{font-size:clamp(15px,1.4vw,17px);font-weight:600;line-height:1.5}
+.rl-live .tx b{color:#ff8aa7;font-weight:800}
+@media (max-width:560px){.rl-live{flex-direction:column;align-items:flex-start;gap:8px}}
 @media (max-width:900px){.rl-two{grid-template-columns:1fr}.rl-two-c{grid-template-columns:1fr}.rl-two-c>.plus{line-height:1}}
 
 /* profit */
@@ -524,7 +530,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{fon
    <p>분양받은 개별 꽃배달 쇼핑몰 하단의 분양 안내 광고 배너를 통해 분양을 신청하면 사장님의 개별 레퍼럴 링크로 연결돼요</p>
    <ol class="rl-steps">
     <li><b>01</b><div><strong>신청 경로 모두 추적</strong><span>배너로 들어온 분양 신청은 하나도 빠짐없이 내 레퍼럴 링크로 기록돼요</span></div></li>
-    <li><b>02</b><div><strong>실시간 신청 내역 확인</strong><span>누가 언제 신청했는지 신청 내역을 실시간으로 확인할 수 있어요</span></div></li>
+    <li><b>02</b><div><strong>꽃 주문 · 분양 문의 실시간 확인</strong><span>내 쇼핑몰 꽃 주문과 분양 문의·신청 내역을 모두 투명하게 실시간으로 확인할 수 있어요</span></div></li>
     <li class="hi"><b>03</b><div><strong>결제 완료 시 11만원 자동 지급</strong><span>내 레퍼럴 링크로 결제가 완료되면 분양비의 50%인 11만원(부가세 포함)이 자동으로 지급돼요</span></div></li>
     <li><b>04</b><div><strong>이 페이지도 내 링크로 추가 제공</strong><span>지금 보시는 페이지와 똑같은 분양 안내 페이지를 개별 레퍼럴 링크로 추가 제공해 드려요</span></div></li>
    </ol>
@@ -536,6 +542,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{fon
     <div class="plus" aria-hidden="true">+</div>
     <div><i>2</i><strong>꽃 쇼핑몰 분양 홈페이지</strong><span>지금 보시는 페이지와 똑같은 분양 안내 홈페이지를 내 개별 레퍼럴 링크로 제공</span></div>
    </div>
+   <div class="rl-live"><span class="tg"><i aria-hidden="true"></i>실시간</span><span class="tx"><b>꽃 주문</b>과 <b>꽃 쇼핑몰 분양 문의</b> 모두 투명하게 실시간으로 확인할 수 있어요</span></div>
    <p>두 사이트로 들어온 분양 신청은 모두 <b>내 레퍼럴로 추적</b>되고 결제가 완료되면 <b>11만원(부가세 포함)이 자동 지급</b>돼요</p>
   </div>
  </div>
